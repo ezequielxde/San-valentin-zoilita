@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Valentín 💗</title>  <style>
+    /* ====== ESTILOS GENERALES ====== */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #f7b2cc);
+    }
+
+    .contenedor {
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 30px 25px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      animation: aparecer 1s ease;
+    }
+
+    h1 {
+      color: #c94f7c;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #6b2f45;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background-color: #f28bb2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #e56a9c;
+      transform: scale(1.05);
+    }
+
+    .pantalla {
+      display: none;
+    }
+
+    .pantalla.activa {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Corazones decorativos */
+    .corazon {
+      position: fixed;
+      font-size: 18px;
+      opacity: 0.6;
+      animation: flotar 6s infinite ease-in-out;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+  </style></head>
+<body>  <!-- Decoración -->  <div class="corazon" style="top: 10%; left: 15%;">💗</div>
+  <div class="corazon" style="top: 70%; left: 80%;">💖</div>
+  <div class="corazon" style="top: 30%; left: 85%;">💞</div>
+  <div class="corazon" style="top: 80%; left: 10%;">💕</div>  <!-- PANTALLA 1 -->  <div id="pantalla1" class="contenedor pantalla activa">
+    <h1>Hola, mi gordita bella 💗</h1>
+    <p>
+      De parte de tu esposo<br />
+      <strong>Ezequiel</strong>
+    </p>
+    <p>¿Quieres ser mi San Valentín?
+    (perdon por la demora)</p>
+    <button onclick="irAPantalla2()">Sí, quiero 💕</button>
+  </div>  <!-- PANTALLA 2 -->  <div id="pantalla2" class="contenedor pantalla">
+    <h1>te amo gordita bella 💖</h1>
+    <p>
+      otro año mas pasando un san valentin dios mediante.<br />
+      Gracias por amarme y por aguantarme. jiji<br />
+      Eres una persona increible la cual admiro y amo con todo mi ser, espero la pasemos bonito, mi corazoncito, en ese dia corazon.
+      te amo gordita nunca lo olvides.
+    </p>
+    <button onclick="volver()">Volver 💗</button>
+  </div>  <script>
+    function irAPantalla2() {
+      document.getElementById('pantalla1').classList.remove('activa');
+      document.getElementById('pantalla2').classList.add('activa');
+    }
+
+    function volver() {
+      document.getElementById('pantalla2').classList.remove('activa');
+      document.getElementById('pantalla1').classList.add('activa');
+    }
+  </script></body>
+</html>
